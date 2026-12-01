@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>班上午餐調查問卷</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --error: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 28px 24px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    form {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .question-label {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .required {
+      color: var(--error);
+      margin-left: 4px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .option-card:hover {
+      border-color: var(--primary);
+      background-color: #f8fafc;
+    }
+
+    .option-card:has(input:checked) {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .option-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 12px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--primary-hover);
+    }
+
+    button[type="submit"]:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .status-msg.error {
+      color: var(--error);
+    }
+
+    .success-box {
+      display: none;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 3rem;
+      color: var(--success);
+      margin-bottom: 12px;
+    }
+
+    .summary-card {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 20px 0;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .summary-card p {
+      margin-bottom: 6px;
+    }
+
+    .summary-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .reset-btn {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>班上午餐調查問卷</h1>
+      <p>請填寫姓名並選擇餐廳與付款方式</p>
+    </div>
+
+    <form id="lunchForm">
+      <!-- 題目 1：姓名 -->
+      <div class="form-group">
+        <label class="question-label" for="name">1. 姓名<span class="required">*</span></label>
+        <input type="text" id="name" name="name" placeholder="請輸入你的姓名" required />
+      </div>
+
+      <!-- 題目 2：餐廳單選 -->
+      <div class="form-group">
+        <span class="question-label">2. 餐廳選擇（單選）<span class="required">*</span></span>
+        <div class="options-list">
+          <label class="option-card">
+            <input type="radio" name="restaurant" value="a餐廳" required />
+            <span>a餐廳</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="restaurant" value="b餐廳" />
+            <span>b餐廳</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="restaurant" value="c餐廳" />
+            <span>c餐廳</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="restaurant" value="d餐廳" />
+            <span>d餐廳</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 題目 3：付款方式單選 -->
+      <div class="form-group">
+        <span class="question-label">3. 付款方式（單選）<span class="required">*</span></span>
+        <div class="options-list">
+          <label class="option-card">
+            <input type="radio" name="payment" value="現金" required />
+            <span>現金</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="payment" value="信用卡" />
+            <span>信用卡</span>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="payment" value="line pay" />
+            <span>line pay</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">送出問卷</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+
+    <!-- 送出成功畫面 -->
+    <div id="successBox" class="success-box">
+      <div class="success-icon">✓</div>
+      <h2>已完成登記！</h2>
+      <p style="color: var(--muted); margin-top: 4px;">你的回覆已成功送出至統計表。</p>
+      <div class="summary-card" id="summaryContent"></div>
+      <button type="button" class="reset-btn" id="resetBtn">填寫下一筆</button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZabJFYE_Wm2LcBEJX00VkFSAxI4iM9jGMMIlslEpVX5Vi1e5pBiteXc88YnBKXozYjA/exec';
+
+    const form = document.getElementById('lunchForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const successBox = document.getElementById('successBox');
+    const summaryContent = document.getElementById('summaryContent');
+    const resetBtn = document.getElementById('resetBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const restaurant = form.querySelector('input[name="restaurant"]:checked')?.value;
+      const payment = form.querySelector('input[name="payment"]:checked')?.value;
+
+      if (!name || !restaurant || !payment) {
+        statusMsg.textContent = '請完整填寫所有必填欄位。';
+        statusMsg.className = 'status-msg error';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '資料傳送中...';
+      statusMsg.textContent = '';
+
+      try {
+        // 使用 text/plain 避免觸發瀏覽器 CORS OPTIONS 預檢請求
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify({ name, restaurant, payment })
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          summaryContent.innerHTML = `
+            <p><strong>姓名：</strong>${escapeHtml(name)}</p>
+            <p><strong>餐廳：</strong>${escapeHtml(restaurant)}</p>
+            <p><strong>付款方式：</strong>${escapeHtml(payment)}</p>
+          `;
+          form.style.display = 'none';
+          successBox.style.display = 'block';
+        } else {
+          throw new Error(result.message || '伺服器回傳錯誤');
+        }
+      } catch (err) {
+        statusMsg.textContent = '送出失敗，請檢查網路連線或稍後再試。';
+        statusMsg.className = 'status-msg error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送出問卷';
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      statusMsg.textContent = '';
+      successBox.style.display = 'none';
+      form.style.display = 'block';
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&',
+        '<': '<',
+        '>': '>',
+        '"': '"',
+        "'": '''
+      }[m]));
+    }
+  </script>
+
+</body>
+</html>
